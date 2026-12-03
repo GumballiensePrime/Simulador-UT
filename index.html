@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador UT</title>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<header class="barra">
+  <div class="marca"><span class="logo">UT</span><div><b>Simulador de ultrasonidos</b><small>Palpadores, defectos y calibración · IWE Tema 4.8.5</small></div></div>
+  <div class="barra-grupo">
+    <label>Probeta <select id="selProbeta"></select></label>
+    <label>Material <select id="selMaterial"></select></label>
+  </div>
+  <div class="barra-grupo">
+    <button id="btnGuardar" title="Descarga el escenario como fichero .json">Guardar escenario</button>
+    <button id="btnCargar">Cargar</button>
+    <input type="file" id="fichero" accept=".json,application/json" hidden>
+    <button id="btnReiniciar">Ejemplo</button>
+    <label class="interruptor" title="Muestra los valores reales del palpador para comprobar la calibración"><input type="checkbox" id="chkInstructor"> Modo instructor</label>
+  </div>
+</header>
+
+<main class="rejilla">
+  <section class="panel zona-probeta">
+    <div class="cab">
+      <h2>Probeta y palpador</h2>
+      <div class="herr">
+        <label class="casilla"><input type="checkbox" id="chkOndas"> Ondas</label>
+        <label class="casilla">Velocidad <input type="range" id="rngVel" min="10" max="400" step="5"></label>
+        <label class="casilla"><input type="checkbox" id="chkHaz"> Haz</label>
+        <button id="btnGirar" title="Girar palpador (D)">⇄ Girar</button>
+        <button id="btnEncuadrar" title="Encuadrar (doble clic)">⊡ Encuadrar</button>
+      </div>
+    </div>
+    <div class="lienzo"><canvas id="cvProbeta"></canvas></div>
+    <div id="estadoProbeta" class="estado"></div>
+  </section>
+
+  <section class="panel equipo">
+    <div class="cab"><h2>Equipo · pantalla A</h2></div>
+    <div class="pantalla"><canvas id="cvAscan"></canvas></div>
+    <div id="lecturas" class="lecturas"></div>
+    <div id="mandos" class="mandos"></div>
+  </section>
+
+  <section class="panel paneles">
+    <nav class="pestanas" id="pestanas"></nav>
+    <div id="contenidoPestana" class="contenido"></div>
+  </section>
+</main>
+<div id="avisos" class="avisos"></div>
+
+<!-- Núcleo -->
+<script src="js/nucleo/ut.js"></script>
+<!-- Datos (añadir aquí nuevos materiales / palpadores) -->
+<script src="js/datos/materiales.js"></script>
+<script src="js/datos/palpadores.js"></script>
+<!-- Probetas -->
+<script src="js/probetas/base.js"></script>
+<script src="js/probetas/chapa.js"></script>
+<script src="js/probetas/soldadura.js"></script>
+<script src="js/probetas/bloques.js"></script>
+<!-- Defectos -->
+<script src="js/defectos/base.js"></script>
+<script src="js/defectos/volumetricos.js"></script>
+<script src="js/defectos/planos.js"></script>
+<!-- Física -->
+<script src="js/fisica/palpador.js"></script>
+<script src="js/fisica/motor.js"></script>
+<script src="js/fisica/senal.js"></script>
+<!-- Aplicación e interfaz -->
+<script src="js/ui/comun.js"></script>
+<script src="js/app.js"></script>
+<script src="js/vistas/vistaProbeta.js"></script>
+<script src="js/vistas/vistaAscan.js"></script>
+<script src="js/ui/panelEquipo.js"></script>
+<script src="js/ui/pestanas.js"></script>
+<script src="js/calibracion/procedimientos.js"></script>
+<script src="js/ecodinamica/ecodinamica.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
